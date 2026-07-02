@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =======================================================
+         TOP MARQUEE BAR
+         A scrolling announcement strip pinned above the header on
+         every page (the premium-sportswear signature). Injected as
+         the first element inside #wrapwrap. Edit phrases inline.
+    ======================================================== -->
+    <template id="aw_announcement_bar" inherit_id="website.layout"
+              name="Activewear Marquee Bar">
+        <xpath expr="//div[@id='wrapwrap']" position="inside">
+            <section class="s_aw_marquee" data-snippet="s_aw_marquee">
+                <div class="s_aw_marquee_track">
+                    <span>Free shipping over €100</span><span>•</span>
+                    <span>Designed to move with you</span><span>•</span>
+                    <span>30-day easy returns</span><span>•</span>
+                    <span>New Autumn collection out now</span><span>•</span>
+                    <span>Free shipping over €100</span><span>•</span>
+                    <span>Designed to move with you</span><span>•</span>
+                    <span>30-day easy returns</span><span>•</span>
+                    <span>New Autumn collection out now</span><span>•</span>
+                </div>
+            </section>
+        </xpath>
+    </template>
+
+    <!-- =======================================================
+         NOTE: The designed homepage is delivered as editable PAGE
+         content (written into the homepage's own #wrap), not as a
+         template inherit. That keeps every section fully editable
+         and, crucially, keeps the builder's default blocks enabled
+         (blocks only activate over an editable oe_structure whose
+         content lives in the page's own arch). See install notes.
+    ======================================================== -->
+
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =======================================================
+         Register custom snippets in the website builder (Odoo 19).
+         Odoo 19 lists snippets inside <snippets id="snippet_structure">
+         and assigns each to a snippet-group via the `group` attribute
+         (intro, images, content, columns, text, social, ...).
+    ======================================================== -->
+    <template id="theme_activewear_snippets" inherit_id="website.snippets"
+              name="Activewear Snippets">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="theme_activewear.s_hero_fullbleed"
+               string="Full-Bleed Hero"
+               group="intro"
+               t-thumbnail="/theme_activewear/static/src/img/s_hero_thumb.svg">
+                <keywords>hero, banner, cover, fullbleed, activewear, sportswear, intro</keywords>
+            </t>
+            <t t-snippet="theme_activewear.s_category_tiles"
+               string="Category Tiles"
+               group="images"
+               t-thumbnail="/theme_activewear/static/src/img/s_tiles_thumb.svg">
+                <keywords>category, tiles, grid, collections, shop, images</keywords>
+            </t>
+            <t t-snippet="theme_activewear.s_aw_marquee"
+               string="Scrolling Marquee"
+               group="text"
+               t-thumbnail="/theme_activewear/static/src/img/s_marquee_thumb.svg">
+                <keywords>marquee, ticker, scrolling, announcement, strip, activewear</keywords>
+            </t>
+            <t t-snippet="theme_activewear.s_aw_usp"
+               string="Trust Bar"
+               group="content"
+               t-thumbnail="/theme_activewear/static/src/img/s_usp_thumb.svg">
+                <keywords>usp, trust, icons, shipping, returns, guarantee, features</keywords>
+            </t>
+            <t t-snippet="theme_activewear.s_aw_editorial"
+               string="Editorial Split"
+               group="content"
+               t-thumbnail="/theme_activewear/static/src/img/s_editorial_thumb.svg">
+                <keywords>editorial, image text, split, story, collection, feature</keywords>
+            </t>
+            <t t-snippet="theme_activewear.s_aw_lookbook"
+               string="Lookbook Grid"
+               group="images"
+               t-thumbnail="/theme_activewear/static/src/img/s_lookbook_thumb.svg">
+                <keywords>lookbook, shop the look, gallery, grid, images, editorial</keywords>
+            </t>
+            <t t-snippet="theme_activewear.s_aw_newsletter"
+               string="Newsletter Band"
+               group="content"
+               t-thumbnail="/theme_activewear/static/src/img/s_newsletter_thumb.svg">
+                <keywords>newsletter, subscribe, email, signup, club, mailing</keywords>
+            </t>
+        </xpath>
+    </template>
+</odoo>

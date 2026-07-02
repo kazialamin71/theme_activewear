@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =======================================================
+         NOTE on hover image-swap:
+         Odoo 19's website_sale.products_item already renders a
+         secondary product image (oe_product_image_img_wrapper_secondary)
+         and swaps to it on hover. The theme only styles that fade
+         (see theme.scss) — no template override is needed, and a
+         custom one would conflict. Just give a product a second
+         image in its "Extra Media" to get the swap.
+    ======================================================== -->
+
+    <!-- =======================================================
+         Color-swatch row under the product name on the /shop grid.
+         Reads the template's color attribute (display_type == 'color')
+         and renders up to 6 swatches using each value's html_color.
+    ======================================================== -->
+    <template id="products_item_swatches" inherit_id="website_sale.products_item"
+              name="Product Card — Color Swatches">
+        <xpath expr="//div[hasclass('o_wsale_product_information')]" position="inside">
+            <t t-set="aw_color_lines"
+               t-value="product.valid_product_template_attribute_line_ids.filtered(lambda l: l.attribute_id.display_type == 'color')"/>
+            <t t-if="aw_color_lines">
+                <div class="o_aw_swatches">
+                    <t t-foreach="aw_color_lines[0].value_ids[:6]" t-as="aw_val">
+                        <span class="o_aw_swatch"
+                              t-attf-style="background-color: #{aw_val.html_color or '#cccccc'};"
+                              t-att-title="aw_val.name"/>
+                    </t>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

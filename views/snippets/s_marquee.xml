@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =======================================================
+         SNIPPET BODY: Scrolling Marquee
+         A single-line, infinitely scrolling announcement strip.
+         Duplicate the <span> text so the loop reads seamlessly.
+         Edit each phrase inline in the builder.
+    ======================================================== -->
+    <template id="s_aw_marquee" name="Scrolling Marquee">
+        <section class="s_aw_marquee" data-snippet="s_aw_marquee">
+            <div class="s_aw_marquee_track">
+                <span>Free shipping over €100</span>
+                <span>•</span>
+                <span>Designed to move with you</span>
+                <span>•</span>
+                <span>30-day easy returns</span>
+                <span>•</span>
+                <span>New Autumn collection out now</span>
+                <span>•</span>
+                <span>Free shipping over €100</span>
+                <span>•</span>
+                <span>Designed to move with you</span>
+                <span>•</span>
+                <span>30-day easy returns</span>
+                <span>•</span>
+                <span>New Autumn collection out now</span>
+                <span>•</span>
+            </div>
+        </section>
+    </template>
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =======================================================
+         SNIPPET BODY: Category Tiles
+         A responsive image grid linking to /shop collections.
+         Editors can change images, links and labels inline.
+    ======================================================== -->
+    <template id="s_category_tiles" name="Category Tiles">
+        <section class="s_aw_tiles" data-snippet="s_aw_tiles">
+            <div class="container-fluid px-0">
+                <div class="row g-2">
+                    <div class="col-6 col-lg-3">
+                        <a href="/shop" class="s_aw_tile">
+                            <img src="/web/image/website.s_banner_default_image" alt="Leggings"/>
+                            <span class="s_aw_tile_label">Leggings</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <a href="/shop" class="s_aw_tile">
+                            <img src="/web/image/website.s_banner_default_image" alt="Sports Bras"/>
+                            <span class="s_aw_tile_label">Sports Bras</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <a href="/shop" class="s_aw_tile">
+                            <img src="/web/image/website.s_banner_default_image" alt="Shorts"/>
+                            <span class="s_aw_tile_label">Shorts</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <a href="/shop" class="s_aw_tile">
+                            <img src="/web/image/website.s_banner_default_image" alt="Tops"/>
+                            <span class="s_aw_tile_label">Tops</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

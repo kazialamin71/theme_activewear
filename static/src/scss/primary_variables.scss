@@ -1,0 +1,27 @@
+// ============================================================
+//  BRAND DESIGN TOKENS
+//  Loaded into web._assets_primary_variables (compiles first).
+//  These five map to Odoo's named theme colors (o-color-1..5)
+//  and propagate through buttons, links, backgrounds, etc.
+// ============================================================
+
+// Pure monochrome, like aimnsportswear.de / swissdesignersport.com.
+// 1 = Primary   (black — the dominant brand color, buttons & text)
+// 2 = Secondary (muted grey — captions, secondary text)
+// 3 = White / surface
+// 4 = Light background ("paper" tone — section & image backgrounds)
+// 5 = Accent    (black — no color accent; keeps the editorial monochrome look)
+$o-color-1: #000000;
+$o-color-2: #767676;
+$o-color-3: #ffffff;
+$o-color-4: #f5f5f5;
+$o-color-5: #000000;
+
+// Make buttons + cards sharp (0 radius) like premium fashion stores.
+// Comment these out if you prefer Odoo's default rounding.
+$o-btn-border-radius: 0;
+$o-btn-border-radius-lg: 0;
+$o-btn-border-radius-sm: 0;
+
+// Tighter, editorial body width feels more "boutique".
+// $o-website-values-palettes is configurable in the UI; left default here.

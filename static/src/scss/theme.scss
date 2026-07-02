@@ -1,0 +1,519 @@
+// ============================================================
+//  ACTIVEWEAR THEME — frontend styles
+//  Bundle: web.assets_frontend
+// ============================================================
+
+// NOTE: use the older `css` (v1) Google Fonts API with COMMA-separated weights.
+// The `css2` API URL contains semicolons (…wght@300;400;500…) which terminate the
+// compiled CSS @import statement mid-string and break the entire frontend bundle.
+@import url('https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700&display=swap');
+
+// ---------- Typography ----------
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: #111111;
+}
+
+h1, h2, h3, h4, h5, .h1, .h2, .h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+// Uppercase, spaced-out nav + buttons = the premium-fashion signature.
+.navbar .nav-link,
+.btn {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.btn {
+    padding: 0.85rem 2rem;
+    border-width: 1px;
+}
+
+// ---------- Top announcement bar (free shipping, etc.) ----------
+.o_aw_announcement {
+    background: #111111;
+    color: #ffffff;
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+}
+
+// ============================================================
+//  PRODUCT CARD — minimal, flat, with native hover image-swap
+//  Odoo 19 ships a secondary product image; we just style the
+//  fade. Classes come from website_sale/product_tile_templates.
+// ============================================================
+.oe_product {
+    .oe_product_image {
+        position: relative;
+        overflow: hidden;
+        background: #f5f5f5;
+        aspect-ratio: 3 / 4;          // tall fashion crop
+
+        .oe_product_image_img_wrapper {
+            position: absolute;
+            inset: 0;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: opacity 0.5s ease, transform 0.6s ease;
+            }
+        }
+
+        // second (hover) image fades in on top of the primary
+        .oe_product_image_img_wrapper_secondary {
+            opacity: 0;
+            z-index: 1;
+        }
+    }
+
+    &:hover .oe_product_image {
+        .oe_product_image_img_wrapper_secondary { opacity: 1; }
+        // gentle zoom when there's no second image to swap to
+        .oe_product_image_link:not(.oe_product_image_link_has_secondary) img {
+            transform: scale(1.04);
+        }
+    }
+
+    // strip Odoo's card chrome for a flat editorial look
+    .card,
+    .oe_product_cart {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none !important;
+        background: transparent;
+    }
+
+    .o_wsale_product_information {
+        text-align: center;
+        padding-top: 0.85rem;
+    }
+
+    .o_wsale_products_item_title,
+    .product-name,
+    h6 {
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        margin-top: 0;
+    }
+
+    .product_price {
+        font-size: 0.82rem;
+        color: #767676;
+    }
+}
+
+// Color swatch row under the product (you populate via attributes)
+.o_aw_swatches {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 0.5rem;
+
+    .o_aw_swatch {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1px solid rgba(0,0,0,0.15);
+    }
+}
+
+// ============================================================
+//  SNIPPET: full-bleed hero
+// ============================================================
+.s_aw_hero {
+    position: relative;
+    min-height: 90vh;
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+
+    .s_aw_hero_overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0) 55%);
+    }
+
+    .s_aw_hero_content {
+        position: relative;
+        z-index: 2;
+        padding: 0 1.5rem 4rem;
+
+        h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; }
+    }
+}
+
+// ============================================================
+//  SNIPPET: category tiles (edge-to-edge image grid)
+// ============================================================
+.s_aw_tiles {
+    .s_aw_tile {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 3 / 4;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        &:hover img { transform: scale(1.04); }
+
+        .s_aw_tile_label {
+            position: absolute;
+            left: 1.25rem;
+            bottom: 1.25rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+        }
+    }
+}
+
+// ============================================================
+//  HEADER — clean, thin, editorial
+// ============================================================
+#wrapwrap header {
+    .navbar {
+        padding-top: 0.9rem;
+        padding-bottom: 0.9rem;
+    }
+    // hairline divider under the header
+    .o_header_standard:not(.o_header_is_scrolled) {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+    .nav-link {
+        position: relative;
+    }
+    // subtle underline-on-hover for nav items
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0.5rem;
+        right: 0.5rem;
+        bottom: 0.35rem;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+}
+
+// ============================================================
+//  SECTION HEADINGS (NEW IN / BESTSELLERS rows)
+// ============================================================
+.o_aw_section_title {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+// Carousel product rows: keep them flat & roomy like the refs.
+.s_dynamic_snippet_products {
+    .card { border: 0; box-shadow: none; }
+    .o_carousel_product_card_img,
+    .card-img-top { background: #f5f5f5; }
+}
+
+// ============================================================
+//  FOOTER — dark, minimal
+// ============================================================
+#wrapwrap footer {
+    background-color: #000000;
+    color: #cfcfcf;
+
+    h1, h2, h3, h4, h5, h6,
+    .h1, .h2, .h3, .h4, .h5, .h6 {
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.8rem;
+    }
+
+    a {
+        color: #cfcfcf;
+        text-decoration: none;
+        &:hover { color: #ffffff; }
+    }
+
+    // social icons row
+    .s_social_media a { color: #ffffff; }
+
+    // payment / brand icon row helper (drop images with this class)
+    .o_aw_payments {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+
+        img { height: 24px; width: auto; opacity: 0.9; filter: grayscale(1) brightness(2); }
+    }
+
+    .o_footer_copyright {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+    }
+}
+
+// ============================================================
+//  SHARED HELPERS (editorial rhythm used across the storefront)
+// ============================================================
+.o_aw_eyebrow {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #767676;
+    margin-bottom: 1rem;
+}
+
+// A flat, sharp, editorial button used by the theme snippets.
+.btn.o_aw_btn,
+.o_aw_btn {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    border: 1px solid #000;
+    border-radius: 0;
+    padding: 0.9rem 2.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: background 0.25s ease, color 0.25s ease;
+
+    &:hover { background: #fff; color: #000; }
+
+    &.o_aw_btn_light {
+        background: #fff;
+        color: #000;
+        border-color: #fff;
+        &:hover { background: transparent; color: #fff; }
+    }
+}
+
+// ============================================================
+//  SNIPPET: scrolling marquee (premium-sportswear signature)
+// ============================================================
+.s_aw_marquee {
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    padding: 0.55rem 0;
+    white-space: nowrap;
+
+    .s_aw_marquee_track {
+        display: inline-block;
+        padding-left: 100%;          // start off-screen right
+        animation: aw-marquee 28s linear infinite;
+
+        span {
+            display: inline-block;
+            padding: 0 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+    }
+    &:hover .s_aw_marquee_track { animation-play-state: paused; }
+}
+@keyframes aw-marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+// ============================================================
+//  SNIPPET: USP / trust bar (icons + short claims)
+// ============================================================
+.s_aw_usp {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+    .o_aw_usp_item {
+        text-align: center;
+        padding: 1.6rem 1rem;
+
+        i, .o_aw_usp_icon { font-size: 1.4rem; color: #111; }
+
+        .o_aw_usp_title {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.76rem;
+            font-weight: 600;
+            margin-top: 0.6rem;
+        }
+        .o_aw_usp_text {
+            display: block;
+            color: #767676;
+            font-size: 0.76rem;
+            margin-top: 0.15rem;
+        }
+    }
+    // hairline dividers between items on wide screens
+    [class*="col-"]:not(:last-child) .o_aw_usp_item {
+        @media (min-width: 768px) {
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+        }
+    }
+}
+
+// ============================================================
+//  SNIPPET: editorial split (big image + text, alternating)
+// ============================================================
+.s_aw_editorial {
+    .o_aw_editorial_img {
+        min-height: 460px;
+        background-size: cover;
+        background-position: center;
+    }
+    .o_aw_editorial_body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(2rem, 6vw, 5rem);
+
+        h2 {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            margin-bottom: 1.2rem;
+        }
+        p {
+            color: #444;
+            max-width: 46ch;
+            margin-bottom: 1.8rem;
+        }
+    }
+    // reverse the columns for an alternating rhythm
+    &.o_aw_editorial_reverse .row { flex-direction: row-reverse; }
+}
+
+// ============================================================
+//  SNIPPET: lookbook grid (shop-the-look tiles)
+// ============================================================
+.s_aw_lookbook {
+    .o_aw_look {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 3 / 4;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+        &:hover img { transform: scale(1.05); }
+
+        .o_aw_look_overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.35), rgba(0,0,0,0) 45%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+
+            .o_aw_look_btn {
+                background: #fff;
+                color: #000;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                font-size: 0.72rem;
+                font-weight: 600;
+                padding: 0.6rem 1.4rem;
+            }
+        }
+        &:hover .o_aw_look_overlay { opacity: 1; }
+    }
+}
+
+// ============================================================
+//  SNIPPET: newsletter band (dark, centered)
+// ============================================================
+.s_aw_newsletter {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: clamp(3rem, 7vw, 5.5rem) 1rem;
+
+    h2 {
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+        margin-bottom: 0.75rem;
+    }
+    p { color: #b8b8b8; margin-bottom: 2rem; }
+
+    .o_aw_newsletter_form {
+        display: flex;
+        max-width: 460px;
+        margin: 0 auto;
+        gap: 0;
+
+        input[type="email"] {
+            flex: 1;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-right: 0;
+            background: transparent;
+            color: #fff;
+            padding: 0.9rem 1.2rem;
+            font-size: 0.85rem;
+            border-radius: 0;
+            &::placeholder { color: #888; }
+            &:focus { outline: none; border-color: #fff; }
+        }
+        button {
+            background: #fff;
+            color: #000;
+            border: 1px solid #fff;
+            padding: 0.9rem 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            &:hover { background: #ddd; }
+        }
+    }
+}
+
+// ============================================================
+//  PROMO BAND refinement (used on the homepage)
+// ============================================================
+.s_aw_promo {
+    background: #f5f5f5;
+    h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+}

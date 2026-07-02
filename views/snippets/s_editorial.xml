@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =======================================================
+         SNIPPET BODY: Editorial Split
+         Large image beside a text column. Add the class
+         "o_aw_editorial_reverse" on the section to flip sides.
+    ======================================================== -->
+    <template id="s_aw_editorial" name="Editorial Split">
+        <section class="s_aw_editorial" data-snippet="s_aw_editorial">
+            <div class="container-fluid px-0">
+                <div class="row g-0 align-items-stretch">
+                    <div class="col-lg-6">
+                        <div class="o_aw_editorial_img"
+                             style="background-image: url('/web/image/website.s_banner_default_image');"/>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="o_aw_editorial_body">
+                            <span class="o_aw_eyebrow">The Collection</span>
+                            <h2>Engineered for movement</h2>
+                            <p>Every piece is designed around how the body actually moves —
+                               second-skin fabrics, flat seams and considered support, so
+                               nothing gets in your way. Made to be worn, not just seen.</p>
+                            <div>
+                                <a href="/shop" class="o_aw_btn">Shop the collection</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

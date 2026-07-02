@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =======================================================
+         SNIPPET BODY: Newsletter Band
+         Dark, centered email capture — presentational by design so
+         it can be dropped anywhere without baking a per-session CSRF
+         token into saved page content. To collect real subscribers,
+         install "Email Marketing" and use Odoo's Newsletter snippet,
+         or point this form's action at your handler.
+    ======================================================== -->
+    <template id="s_aw_newsletter" name="Newsletter Band">
+        <section class="s_aw_newsletter" data-snippet="s_aw_newsletter">
+            <div class="container">
+                <span class="o_aw_eyebrow" style="color:#888;">Join the club</span>
+                <h2>Get 10% off your first order</h2>
+                <p>Early access to drops, training tips and members-only offers.</p>
+                <form class="o_aw_newsletter_form" action="#" onsubmit="return false;">
+                    <input type="email" name="email" placeholder="Enter your email"/>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </template>
+</odoo>

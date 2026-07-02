@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =======================================================
+         SNIPPET BODY: Full-Bleed Hero
+         The element with data-snippet + class "s_aw_hero" is what
+         gets dropped onto the page. Editable text uses the standard
+         Odoo inline-editing (no special attrs needed in the builder).
+    ======================================================== -->
+    <template id="s_hero_fullbleed" name="Full-Bleed Hero">
+        <section class="s_aw_hero"
+                 data-snippet="s_aw_hero"
+                 style="background-image: url('/web/image/website.s_banner_default_image');">
+            <div class="s_aw_hero_overlay"/>
+            <div class="s_aw_hero_content container d-flex flex-column justify-content-end h-100">
+                <h1>Summer Collection</h1>
+                <p class="lead mb-4">Designed to move with you.</p>
+                <div>
+                    <a href="/shop" class="btn btn-light">Shop the collection</a>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

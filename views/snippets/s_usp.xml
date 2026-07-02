@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =======================================================
+         SNIPPET BODY: USP / Trust Bar
+         Four icon + claim columns (free shipping, returns,
+         sustainability, secure payment). Swap icons/text inline.
+    ======================================================== -->
+    <template id="s_aw_usp" name="Trust Bar">
+        <section class="s_aw_usp" data-snippet="s_aw_usp">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-6 col-md-3">
+                        <div class="o_aw_usp_item">
+                            <i class="fa fa-truck o_aw_usp_icon" role="img" aria-label="Shipping"/>
+                            <span class="o_aw_usp_title">Free Shipping</span>
+                            <span class="o_aw_usp_text">On all orders over €100</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="o_aw_usp_item">
+                            <i class="fa fa-refresh o_aw_usp_icon" role="img" aria-label="Returns"/>
+                            <span class="o_aw_usp_title">Easy Returns</span>
+                            <span class="o_aw_usp_text">30 days to change your mind</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="o_aw_usp_item">
+                            <i class="fa fa-leaf o_aw_usp_icon" role="img" aria-label="Sustainable"/>
+                            <span class="o_aw_usp_title">Sustainable</span>
+                            <span class="o_aw_usp_text">Responsibly sourced fabrics</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="o_aw_usp_item">
+                            <i class="fa fa-lock o_aw_usp_icon" role="img" aria-label="Secure"/>
+                            <span class="o_aw_usp_title">Secure Payment</span>
+                            <span class="o_aw_usp_text">Encrypted &amp; protected checkout</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>
